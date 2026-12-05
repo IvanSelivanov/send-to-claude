@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Send to Claude",
+  "version": "1.1.0",
+  "description": "Выделите текст на любой странице и отправьте его в Claude: вопрос, объяснение, ревью кода, перевод, пересказ.",
+  "permissions": ["contextMenus", "scripting", "activeTab", "storage"],
+  "host_permissions": ["https://claude.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["claude_inject.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "commands": {
+    "ask-claude": {
+      "suggested_key": { "default": "Alt+Shift+C", "mac": "Alt+Shift+C" },
+      "description": "Отправить выделенный текст в Claude (вопрос)"
+    },
+    "review-code": {
+      "suggested_key": { "default": "Alt+Shift+R", "mac": "Alt+Shift+R" },
+      "description": "Отправить выделенный код на ревью"
+    }
+  }
+}
