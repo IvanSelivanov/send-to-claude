@@ -1,32 +1,32 @@
 # Send to Claude
 
-Расширение для Chrome: выделите текст на любой странице → правая кнопка → **Claude** → действие. Откроется новый чат на claude.ai с уже вставленным фрагментом и (по желанию) контекстом страницы.
+A Chrome extension: select text on any page → right-click → **Claude** → pick an action. A new chat opens on claude.ai with the selection already pasted in and, optionally, the page context.
 
-## Действия по умолчанию
+## Default actions
 
-| Действие | Контекст | Автоотправка |
+| Action | Context | Auto-send |
 |---|---|---|
-| Спросить про выделенное… | вся страница | нет — допишите вопрос |
-| Объяснить | блок вокруг выделения | да |
-| Ревью кода | блок вокруг выделения + файл/PR на GitHub | да |
-| Черновик ответа (GitHub/почта/чат) | вся страница | да |
-| Перевести на русский | — | да |
-| Кратко пересказать | — | да |
+| Ask about the selection… | whole page | no — type your question |
+| Explain | block around the selection | yes |
+| Code review | block around the selection + GitHub file/PR | yes |
+| Draft a reply (GitHub/email/chat) | whole page | yes |
+| Translate to Russian | — | yes |
+| Summarize | — | yes |
 
-Горячие клавиши: **Alt+Shift+C** — спросить, **Alt+Shift+R** — ревью кода (меняются в `chrome://extensions/shortcuts`).
+Shortcuts: **Alt+Shift+C** — ask, **Alt+Shift+R** — code review (change them at `chrome://extensions/shortcuts`).
 
-Шаблоны, набор действий, режим контекста и лимит текста страницы настраиваются в «Настройках…». Переменные шаблона: `{text}`, `{url}`, `{title}`, `{around}`, `{page}`, `{meta}`.
+Templates, the set of actions, the context mode and the page text limit are configured in "Settings…". Template variables: `{text}`, `{url}`, `{title}`, `{around}`, `{page}`, `{meta}`.
 
-## Установка
+## Installation
 
-1. Скачайте/склонируйте репозиторий.
-2. `chrome://extensions` → включите «Режим разработчика».
-3. «Загрузить распакованное расширение» → выберите папку репозитория.
+1. Download or clone the repository.
+2. Open `chrome://extensions` → turn on "Developer mode".
+3. Click "Load unpacked" → select the repository folder.
 
-## Как это работает
+## How it works
 
-- `background.js` — контекстное меню и горячие клавиши; собирает выделение (с переносами строк) и контекст со страницы через `chrome.scripting`, открывает `claude.ai/new`.
-- `claude_inject.js` — на claude.ai вставляет промпт в поле ввода (через событие вставки) и при необходимости нажимает «Отправить». Если поле не найдено — копирует текст в буфер.
-- `options.html/js` — настройки, хранятся в `chrome.storage.sync`.
+- `background.js` — context menu and shortcuts; collects the selection (with line breaks) and the page context via `chrome.scripting`, then opens `claude.ai/new`.
+- `claude_inject.js` — on claude.ai, inserts the prompt into the input field (via a paste event) and clicks "Send" if needed. If the field is not found, it copies the text to the clipboard.
+- `options.html/js` — settings, stored in `chrome.storage.sync`.
 
-Ограничения: на страницах `chrome://` и во встроенном PDF-просмотрщике скрипты не работают — используется только текст выделения от Chrome (без переносов строк). Селекторы claude.ai могут меняться.
+Limitations: scripts do not run on `chrome://` pages or in the built-in PDF viewer — only Chrome's selection text is used there (without line breaks). claude.ai selectors may change.
